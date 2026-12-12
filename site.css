@@ -1,0 +1,151 @@
+:root {
+  --ink: #1b1936;
+  --paper: #fff2d9;
+  --gold: #ffcf77;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+}
+
+body, h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 400; }
+a {
+  color: inherit;
+  text-underline-offset: .17em;
+  text-decoration-thickness: .05em;
+}
+a:hover { text-decoration-thickness: .1em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+::selection { background: #ffca72; color: var(--ink); }
+
+.portrait {
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
+.evening {
+  position: relative;
+  overflow: hidden;
+  background: #f6dab7;
+  color: var(--ink);
+}
+/* Keep the waterline fixed while the sky accommodates enlarged text. */
+.evening picture {
+  position: absolute;
+  inset: auto 0 0;
+}
+.evening img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.inscription {
+  position: relative;
+  z-index: 1;
+  margin: 0 4vw 43.5vw;
+  padding-top: 2.95vw;
+}
+.inscription h1 {
+  font-size: 9vw;
+  letter-spacing: -.052em;
+  line-height: 1;
+  padding-right: .06em;
+}
+.inscription p {
+  font-size: clamp(1rem, 1.45vw, 2.5rem);
+  line-height: 1.16;
+  margin: .74em auto 0;
+  font-style: italic;
+  text-wrap: balance;
+}
+.canary {
+  position: absolute;
+  bottom: 35.6vw;
+  left: 33.5%;
+  width: 7vw;
+  height: 5.7vw;
+  border-radius: 50%;
+}
+.caption {
+  max-width: 29em;
+  padding: 0 1.3em 3.5em;
+  margin: auto;
+  font-size: clamp(1.2rem, 1.52vw, 1.625rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.caption a {
+  font-style: italic;
+  color: var(--gold);
+}
+.essay-link { margin-top: 1.55em; }
+.essay-link span { font-size: .8em; white-space: nowrap; }
+.essay-link span::before { content: " — "; }
+
+@media (max-width: 700px) {
+  .inscription { padding-top: 11vw; margin-bottom: 97vw; }
+  .inscription h1 { font-size: 18vw; }
+  .inscription p {
+    font-size: clamp(1rem, 4.5vw, 1.4rem);
+    margin: 1em auto 0;
+    max-width: 13em;
+    line-height: 1.23;
+  }
+  .canary {
+    bottom: 77.5vw;
+    left: 26%;
+    width: 19vw;
+    height: 15vw;
+  }
+  .caption { padding-top: .5em; }
+  .caption p + p { margin-top: .8em; }
+  .caption .essay-link { margin-top: 1.8em; }
+  .essay-link span { display: block; margin-top: .3em; }
+  .essay-link span::before { content: none; }
+}
+
+.reading {
+  max-width: 32em;
+  margin: auto;
+  padding: 0 6vw;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.125rem, 1rem + .35vw, 1.375rem);
+  line-height: 1.6;
+}
+.reading header, .reading footer, .reading nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.reading nav { width: 100%; }
+.reading header, .reading footer {
+  font-size: .9em;
+  padding: 1.5em 0;
+  font-style: italic;
+}
+.reading header { border-bottom: 1px solid; }
+.reading footer { margin-top: 3em; border-top: 1px solid; }
+.reading h1, .reading h2 {
+  font-family: "Times New Roman", Times, serif;
+  text-wrap: balance;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.reading h1 {
+  margin: 1em 0 .28em;
+  font-size: clamp(2.75rem, 6.2vw, 4rem);
+}
+.date, .listing time { font-size: .82em; color: #794137; }
+.listing, .prose { margin-top: 2.25em; }
+.listing a { display: block; font-style: italic; font-size: 1.4em; }
+.reading h2 { font-size: 1.75em; margin: 1.55em 0 .6em; }
+.prose a { color: #95341a; }
+.prose p[id] {
+  margin: 1em 0;
+  font-size: .9em;
+  scroll-margin: 2em;
+}
+.prose h2 { scroll-margin-top: 1.5em; }
+.prose p:target { background: #ffdfa3; outline: .35em solid #ffdfa3; }
